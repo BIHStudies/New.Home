@@ -558,7 +558,7 @@
       rgba(15,43,65,.15),
       rgba(15,43,65,.45)
     ),
-    url(../img/new/education-library.jpg")
+    url("../img/new/education-library.jpg")
     center / cover no-repeat;
 }
 
