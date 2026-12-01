@@ -31,3 +31,23 @@
 @media(max-width:1050px){.bihs-research .br-topics{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px;}.bihs-research .br-topics div:nth-child(4){border-left:0;}}
 @media(max-width:760px){.bihs-research .br-frontiers{grid-template-columns:repeat(2,minmax(0,1fr));}.bihs-research .br-frontiers .br-card:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center;}.bihs-research .br-flourishing{grid-template-columns:1fr;}.bihs-research .br-garden{min-height:200px;}.bihs-research .br-card h3{font-size:clamp(14px,3vw,19px);}}
 @media(max-width:360px){.bihs-research .br-frontiers{grid-template-columns:1fr;}.bihs-research .br-frontiers .br-card:last-child{width:100%;}.bihs-research .br-topics{grid-template-columns:repeat(2,minmax(0,1fr));}.bihs-research .br-topics div{border:0;}}
+/* Improve Human Flourishing topic labels */
+
+.bihs-research .br-topics div {
+  font-size: clamp(11px, 1vw, 14px);
+  padding: 0 4px;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+@media (max-width: 1200px) {
+  .bihs-research .br-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .bihs-research .br-topics div:nth-child(4) {
+    border-left: 0;
+  }
+}
