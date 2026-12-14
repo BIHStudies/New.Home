@@ -8,6 +8,33 @@
   <link rel="stylesheet" href="css/new.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/library.css">
+
+  <!-- Gallery and heritage styles; existing shared and library styles remain intact. -->
+  <style>
+    .lib-main .lib-publications {background:#f7f4ed;}
+    .lib-main .lib-publications .lib-section {text-align:center;}
+    .lib-main .lib-publications p {margin-inline:auto;}
+    .lib-main .lib-available {border-block:1px solid #d6c7a8;padding:1.5rem 0;margin:2rem 0;}
+    .lib-main .lib-gallery {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2.4vw,26px);margin:2rem 0;align-items:start;}
+    .lib-main .lib-cover {position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;background:#173955;color:white;border-radius:2px;overflow:hidden;box-shadow:4px 8px 16px #17395526;cursor:pointer;font:inherit;transition:transform .25s ease,box-shadow .25s ease;}
+    .lib-main .lib-cover img {display:block;width:100%;height:100%;object-fit:contain;background:#e8e0d2;position:absolute;inset:0;}
+    .lib-main .lib-cover-fallback {display:grid;place-content:center;position:absolute;inset:0;padding:1rem;color:#ead6a7;font:1.15rem Georgia,serif;}
+    .lib-main .lib-cover-info {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;gap:.6rem;padding:.8rem;overflow:auto;background:#173955f5;color:white;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;text-align:center;pointer-events:none;}
+    .lib-main .lib-cover-info strong {color:#ead6a7;font:clamp(.95rem,1.5vw,1.25rem)/1.2 Georgia,serif;}
+    .lib-main .lib-cover-info span {font-size:clamp(.72rem,1vw,.9rem);line-height:1.35;}
+    .lib-main .lib-cover[aria-expanded="true"] .lib-cover-info,.lib-main .lib-cover:focus-visible .lib-cover-info {opacity:1;transform:none;pointer-events:auto;}
+    @media(hover:hover){.lib-main .lib-cover:hover {transform:translateY(-5px);box-shadow:6px 12px 20px #17395535;}.lib-main .lib-cover:hover .lib-cover-info {opacity:1;transform:none;pointer-events:auto;}}
+    .lib-main .lib-cover:focus-visible {outline:3px solid #bda16a;outline-offset:4px;}
+    .lib-main .lib-invitation {border-top:1px solid #d6c7a8;padding-top:2rem;}
+    .lib-main .lib-heritage .lib-archive {align-items:start;margin:2rem 0;padding-block:1rem;}
+    .lib-main .lib-heritage .lib-archive + .lib-archive {border-top:1px solid #ded6c5;padding-top:2rem;}
+    .lib-main .lib-heritage .lib-actions {justify-content:flex-start;}
+    .lib-main .lib-portrait img {display:block;width:100%;height:auto;}
+    .lib-main .lib-open-access {border-top:1px solid #ded6c5;padding-block:2.5rem;}
+    @media(max-width:900px){.lib-main .lib-gallery {grid-template-columns:repeat(3,minmax(0,1fr));}}
+    @media(max-width:560px){.lib-main .lib-gallery {grid-template-columns:repeat(2,minmax(0,1fr));}.lib-main .lib-heritage .lib-archive {grid-template-columns:1fr;}.lib-main .lib-heritage .lib-portrait {max-width:180px;}}
+    @media(prefers-reduced-motion:reduce){.lib-main .lib-cover,.lib-main .lib-cover-info {transition:none;}}
+  </style>
 </head>
 <body class="library-page">
   <div id="bihs-header-container"></div>
@@ -44,34 +71,177 @@
       <p>Established in 2022 with the generous support of Hridayananda Goswami and the Tamal Krishna Goswami Legacy Trust, the library serves as a center where the wisdom of the Bhāgavata tradition meets contemporary scholarship.</p>
       <!-- Add authentic BIHS photographs here when their filenames are confirmed. -->
     </section>
-    <section class="lib-resources lib-section" id="publications" aria-labelledby="resources-title">
-      <p class="lib-kicker">BEYOND THE BOOKSHELVES ✦</p>
-      <h2 id="resources-title">Ideas that travel.<br><em>Knowledge that connects.</em></h2>
-      <article class="lib-archive">
-   <div class="lib-portrait">
-    <img src="img/library/Richard_L_Thompson.jpg"
-         alt="Dr. Richard L. Thompson (Sadāpūta Dāsa)"
-         loading="lazy">
-</div>
-        <div><p class="lib-kicker">SCHOLARLY ARCHIVES</p><h3>Dr. Richard L. Thompson</h3><p class="lib-subtitle">Sadāpūta Dāsa</p><p>Explore his intellectual legacy, books, and research at the intersection of science and philosophy.</p><a class="lib-text-link" href="https://richardlthompson.com/" target="_blank" rel="noopener">Discover his work ↗</a></div>
-        <!-- Replace the monogram with an authorized portrait when available. -->
-      </article>
-      <h3 class="lib-shelf-heading">From the scholars’ bookshelf.</h3>
-      <div class="lib-shelf">
-        <!-- Add the published BIHS title, author, original cover and Amazon URL here once supplied. -->
-        <article><p class="lib-kicker">BIHS PUBLICATIONS</p><h3>Scholarly works from BIHS</h3><p>Explore our publishing initiatives in science, philosophy, and the Bhāgavata tradition.</p><a class="lib-text-link" href="#next-chapter">Our publishing journey ↓</a></article>
-        <article><p class="lib-kicker">OPEN ACCESS</p><h3>Yoga and Animal Ethics</h3><p>Kenneth R. Valpey</p><a class="lib-text-link" href="https://link.springer.com/book/10.1007/978-3-031-93361-5" target="_blank" rel="noopener">Read or download free ↗</a></article>
-        <article><p class="lib-kicker">OPEN ACCESS</p><h3>Cow Care in Hindu Animal Ethics</h3><p>Kenneth R. Valpey</p><a class="lib-text-link" href="https://link.springer.com/book/10.1007/978-3-030-28408-4" target="_blank" rel="noopener">Read or download free ↗</a></article>
+    <!-- BIHS PUBLICATIONS -->
+    <section class="lib-publications" id="publications" aria-labelledby="pub-title">
+      <div class="lib-section">
+        <p class="lib-kicker">THE BIHS PUBLISHING PROGRAM ✦</p>
+        <h2 id="pub-title">Ideas taking shape.<br><em>Knowledge to be shared.</em></h2>
+        <p>Discover books and scholarly works emerging from our international community's exploration of science, philosophy, consciousness, and the Bhāgavata tradition.</p>
+        <div class="lib-available">
+          <p class="lib-kicker">AVAILABLE NOW</p>
+          <h3>Math, Time, and Consciousness</h3>
+          <p class="lib-subtitle">Vasyl Semenov</p>
+          <a class="lib-text-link" href="https://www.amazon.com/s?k=Math%2C+Time%2C+and+Consciousness+Vasyl+Semenov" target="_blank" rel="noopener">Find on Amazon ↗</a>
+        </div>
+        <p class="lib-note">Hover over a cover or tap it to discover more.</p>
+        <div class="lib-gallery">
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover Divine Nature" aria-controls="book-info-1">
+            <span class="lib-cover-fallback" aria-hidden="true">Divine Nature</span>
+            <img src="img/books/DivineNature.jpg" data-cover="DivineNature" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-1">
+              <strong>Divine Nature</strong>
+              <span>Michael A. Cremo and Michael Grant (Mukunda Goswami)</span>
+              <span>The Environment, Consciousness, and the Sacred Web of Life. Edited and expanded by Carl Herzig (Kalachandji Das).</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover Unfolding Reality at Scale" aria-controls="book-info-2">
+            <span class="lib-cover-fallback" aria-hidden="true">Unfolding Reality at Scale</span>
+            <img src="img/books/UR.jpg" data-cover="UR" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-2">
+              <strong>Unfolding Reality at Scale</strong>
+              <span>Doug Watson, PhD</span>
+              <span>Organization, stability and the geometry of emergence.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover Our Relational Universe" aria-controls="book-info-3">
+            <span class="lib-cover-fallback" aria-hidden="true">Our Relational Universe</span>
+            <img src="img/books/RU.jpg" data-cover="RU" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-3">
+              <strong>Our Relational Universe</strong>
+              <span>Doug Watson, PhD</span>
+              <span>Exploring reality through contemporary physics and philosophical inquiry.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover 108: A Mathematical Meditation on a Sacred Number" aria-controls="book-info-4">
+            <span class="lib-cover-fallback" aria-hidden="true">108: A Mathematical Meditation on a Sacred Number</span>
+            <img src="img/books/108.jpg" data-cover="108" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-4">
+              <strong>108: A Mathematical Meditation on a Sacred Number</strong>
+              <span>Doug Watson, PhD</span>
+              <span>A mathematical exploration of a number with sacred significance.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover The Witness Within" aria-controls="book-info-5">
+            <span class="lib-cover-fallback" aria-hidden="true">The Witness Within</span>
+            <img src="img/books/Ww.jpg" data-cover="Ww" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-5">
+              <strong>The Witness Within</strong>
+              <span>Joshua M. Greene</span>
+              <span>Exploring consciousness and the experiencing self.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover The Gītā for Modern Minds" aria-controls="book-info-6">
+            <span class="lib-cover-fallback" aria-hidden="true">The Gītā for Modern Minds</span>
+            <img src="img/books/GMM.jpg" data-cover="GMM" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-6">
+              <strong>The Gītā for Modern Minds</strong>
+              <span>Howard Resnick, PhD</span>
+              <span>The Bhagavad Gītā in dialogue with contemporary life.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover The Purpose Driven Leader" aria-controls="book-info-7">
+            <span class="lib-cover-fallback" aria-hidden="true">The Purpose Driven Leader</span>
+            <img src="img/books/PDL.jpg" data-cover="PDL" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-7">
+              <strong>The Purpose Driven Leader</strong>
+              <span>Ace V. Simpson, PhD</span>
+              <span>Leadership and wisdom from the Bhagavad Gītā.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover The Soul of Ecology / The Joyful Activist" aria-controls="book-info-8">
+            <span class="lib-cover-fallback" aria-hidden="true">The Soul of Ecology / The Joyful Activist</span>
+            <img src="img/books/JA.jpg" data-cover="JA" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-8">
+              <strong>The Soul of Ecology / The Joyful Activist</strong>
+              <span>István Tasi</span>
+              <span>Ecology, spiritual values and meaningful action. Working title.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover What if the Universe Has a Purpose?" aria-controls="book-info-9">
+            <span class="lib-cover-fallback" aria-hidden="true">What if the Universe Has a Purpose?</span>
+            <img src="img/books/wif.jpg" data-cover="wif" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-9">
+              <strong>What if the Universe Has a Purpose?</strong>
+              <span>Tiziano Valentinuzzi</span>
+              <span>Exploring questions of purpose in the universe.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover Reaching Deeper Reality" aria-controls="book-info-10">
+            <span class="lib-cover-fallback" aria-hidden="true">Reaching Deeper Reality</span>
+            <img src="img/books/DRea.jpg" data-cover="DRea" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-10">
+              <strong>Reaching Deeper Reality</strong>
+              <span>BIHS Editors</span>
+              <span>Science and philosophy in dialogue about the nature of reality.</span>
+            </span>
+          </button>
+
+          <button class="lib-cover" type="button" aria-expanded="false" aria-label="Discover Ethics and Morality" aria-controls="book-info-11">
+            <span class="lib-cover-fallback" aria-hidden="true">Ethics and Morality</span>
+            <img src="img/books/E%26M.jpg" data-cover="E&amp;M" alt="" loading="lazy" width="200" height="300">
+            <span class="lib-cover-info" id="book-info-11">
+              <strong>Ethics and Morality</strong>
+              <span>BIHS Editors</span>
+              <span>Exploring moral questions in contemporary life.</span>
+            </span>
+          </button>
+        </div>
+        <div class="lib-invitation" id="next-chapter">
+          <p class="lib-kicker">THE NEXT CHAPTER ✧</p>
+          <h3>What would you like to read next?</h3>
+          <p>Explore our publishing projects and help us shape the future of BIHS publications.</p>
+          <a class="lib-button" href="https://bihs.org/publications-2026.html">Explore Our Publications →</a>
+          <p class="lib-note">More titles and opportunities to share your reading preferences are coming soon.</p>
+          <!-- Replace the link with publications.html once the catalogue and rating form are ready. -->
+        </div>
       </div>
     </section>
-    <section class="lib-next" id="next-chapter" aria-labelledby="next-title"><div class="lib-section">
-      <p class="lib-kicker">THE NEXT CHAPTER ✧</p>
-      <h2 id="next-title">Written with purpose.<br><em>Waiting to be shared.</em></h2>
-      <p>Our scholarly manuscripts are approaching publication. We look forward to inviting readers to help shape our publishing priorities.</p>
-      <h3>Which book would you most like to see published next?</h3>
-      <p class="lib-note">Manuscript previews and reader voting — coming soon.</p>
-      <!-- Add approved manuscript titles, covers, summaries and institutional Google Form URL here. Do not activate voting until the form is ready. -->
-    </div></section>
+
+    <!-- OUR INTELLECTUAL HERITAGE -->
+    <section class="lib-section lib-heritage" id="intellectual-heritage" aria-labelledby="heritage-title">
+      <p class="lib-kicker">OUR INTELLECTUAL HERITAGE ✦</p>
+      <h2 id="heritage-title">Pioneering minds.<br><em>Enduring contributions.</em></h2>
+      <p>Honoring the scholars whose intellectual dedication helped shape our tradition of inquiry at the intersection of science, philosophy, and Bhāgavata wisdom.</p>
+      <article class="lib-archive">
+        <!-- Replace the monogram with your existing Richard Thompson portrait and its exact image path. -->
+        <div class="lib-portrait"><div class="lib-monogram" aria-hidden="true">RLT</div></div>
+        <div>
+          <h3>Richard L. Thompson, PhD</h3>
+          <p class="lib-subtitle">Sadāpūta Dāsa (1947–2008)</p>
+          <p>Mathematician, scientist, author, and founding member of the Bhaktivedanta Institute, Richard L. Thompson earned his doctorate in mathematics at Cornell University in 1974.</p>
+          <p>His research explored the relationship between scientific inquiry and the philosophical traditions of India, with particular interests in consciousness, cosmology, mathematics, and the nature of reality.</p>
+          <p>Through his books, lectures, and scholarly collaborations, Thompson left a lasting intellectual legacy that continues to inspire inquiry into science and philosophy.</p>
+          <div class="lib-actions">
+            <a class="lib-button" href="https://richardlthompson.com/" target="_blank" rel="noopener">Explore His Archives ↗</a>
+            <a class="lib-text-link" href="https://richardlthompson.com/books" target="_blank" rel="noopener">Explore His Books ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="lib-archive">
+        <!-- Replace the monogram with an authentic Michael Cremo portrait and its exact image path. -->
+        <div class="lib-portrait"><div class="lib-monogram" aria-hidden="true">MAC</div></div>
+        <div>
+          <h3>Michael A. Cremo</h3>
+          <p class="lib-subtitle">Drutakarmā Dāsa (1948–2026)</p>
+          <p>Author, independent researcher, and longtime contributor to the Bhaktivedanta Institute, Michael A. Cremo explored human origins and the relationship between scientific and spiritual knowledge.</p>
+          <p>His books include <em>Forbidden Archeology</em>, coauthored with Richard L. Thompson, and <em>Human Devolution</em>. His writings challenged mainstream accounts of human antiquity and explored alternative perspectives on human origins.</p>
+          <p>BIHS remembers with gratitude his decades of intellectual engagement, international lectures, and contributions to our community of scholars.</p>
+          <div class="lib-actions">
+            <a class="lib-button" href="https://www.mcremo.com/" target="_blank" rel="noopener">Explore His Work ↗</a>
+            <a class="lib-text-link" href="https://bihstudies.org/michael-cremo-tribute.html" target="_blank" rel="noopener">Read Our BIHS Tribute ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
     <section class="lib-section lib-gratitude" aria-labelledby="gratitude-title">
       <p class="lib-kicker">WITH DEEP GRATITUDE ✦</p><h2 id="gratitude-title">Those who made<br><em>it possible.</em></h2>
       <h3>Foundational Support</h3>
@@ -81,8 +251,44 @@
     </section>
     <section class="lib-support"><div class="lib-section"><p class="lib-kicker">LOOKING TO THE FUTURE ✦</p><h2>Preserve knowledge.<br><em>Inspire discovery.</em></h2><p>Help us catalogue, preserve and digitize our scholarly resources, expanding access for future generations.</p><div class="lib-actions"><a class="lib-button" href="https://square.link/u/WcMeKFkj">Support Our Library ↗</a><a class="lib-text-link" href="mailto:sarah@bihstudies.org">Email Our Librarian ↗</a></div></div></section>
     <!-- Existing library visit scheduling and policies were unpublished; retain in the old page backup until confirmed. -->
+    <!-- ADDITIONAL SCHOLARLY RESOURCES -->
+    <section class="lib-section lib-open-access" aria-labelledby="open-title">
+      <p class="lib-kicker">ADDITIONAL SCHOLARLY RESOURCES ✦</p>
+      <h3 id="open-title">Yoga and Animal Ethics</h3>
+      <p class="lib-subtitle">Kenneth R. Valpey, PhD</p>
+      <p>Exploring animal ethics through the philosophical and spiritual traditions of yoga.</p>
+      <a class="lib-text-link" href="https://link.springer.com/book/10.1007/978-3-031-93361-5" target="_blank" rel="noopener">Read or download — Open Access ↗</a>
+    </section>
   </main>
   <div id="bihs-footer-container"></div>
   <script src="footer.js" defer></script>
+  <!-- Book gallery: click/tap, keyboard and image-extension fallback. -->
+  <script>
+    (() => {
+      const books = [...document.querySelectorAll('.lib-cover')];
+      const closeAll = () => books.forEach(b => b.setAttribute('aria-expanded', 'false'));
+      books.forEach(book => book.addEventListener('click', () => {
+        const wasOpen = book.getAttribute('aria-expanded') === 'true';
+        closeAll();
+        if (!wasOpen) book.setAttribute('aria-expanded', 'true');
+      }));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+      document.addEventListener('click', e => { if (!e.target.closest('.lib-cover')) closeAll(); });
+      const extensions = ['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'];
+      document.querySelectorAll('img[data-cover]').forEach(img => {
+        let index = 0;
+        const retry = () => {
+          index++;
+          if (index < extensions.length) {
+            img.src = 'img/books/' + encodeURIComponent(img.dataset.cover) + '.' + extensions[index];
+          } else {
+            img.style.display = 'none';
+          }
+        };
+        img.addEventListener('error', retry);
+        if (img.complete && img.naturalWidth === 0) retry();
+      });
+    })();
+  </script>
 </body>
 </html>
