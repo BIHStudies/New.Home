@@ -83,8 +83,9 @@
 /* RESEARCH IMAGE — TEMPORARY */
 
 .news-image-research {
-  background-color: var(--navy);
-  /* background-image: url('../img/new/news-research.jpg'); */
+    background-image: url("../img/news/DW.jpg");
+    background-size: cover;
+    background-position: center 30%;
 }
 
 /* UPCOMING COURSES IMAGE — TEMPORARY */
