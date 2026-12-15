@@ -98,11 +98,11 @@
 /* GLOBAL NETWORK — BRAZIL AND ITALY */
 
 .news-image-global {
-  background-color: var(--navy-dark);
-  background-image: url('../img/news/Global _Network.png');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+    background-image: url("../img/news/GlobalMap.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f7f4ed;
 }
 
 /* EDITORIAL CONTENT */
