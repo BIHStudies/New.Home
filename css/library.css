@@ -80,3 +80,15 @@
     object-fit: cover;
     object-position: center top;
 }
+/* Keep the Library header fixed */
+
+.library-page .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 43, 65, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
