@@ -563,3 +563,190 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================
+   SECTION 7 — INSTITUTIONAL COLLABORATIONS
+   ========================================== */
+
+.ab-partners {
+    padding: 90px 24px;
+    background: radial-gradient(
+        ellipse at top,
+        #254c69 0%,
+        #173955 55%,
+        #102b42 100%
+    );
+    text-align: center;
+}
+
+.ab-partners .ab-kicker {
+    color: #d6bd88;
+    letter-spacing: 3px;
+}
+
+.ab-partners h2 {
+    color: #faf7f0;
+}
+
+.ab-partners h2 em {
+    color: #dfc99e;
+    font-weight: 400;
+}
+
+.ab-partners-intro {
+    color: #e1e7eb;
+    max-width: 720px;
+    margin: 25px auto 45px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Institutional gallery */
+
+.ab-partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Ornamental academic plaques */
+
+.ab-partner {
+    position: relative;
+    isolation: isolate;
+    min-height: 175px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #173955;
+    background: transparent;
+    transition: transform .3s ease,
+                filter .3s ease;
+}
+
+/* Double golden frame with decorative corners */
+
+.ab-partner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 180' preserveAspectRatio='none'%3E%3Cpath d='M22 2 H278 Q278 22 298 22 V158 Q278 158 278 178 H22 Q22 158 2 158 V22 Q22 22 22 2Z' fill='%23faf6ec' stroke='%23c4a56d' stroke-width='1.8'/%3E%3Cpath d='M28 9 H272 Q276 25 291 28 V152 Q276 155 272 171 H28 Q24 155 9 152 V28 Q24 25 28 9Z' fill='none' stroke='%23bda16a' stroke-width='0.8'/%3E%3C/svg%3E");
+
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 5px 8px rgba(0,0,0,.15));
+}
+
+/* Typography */
+
+.ab-partner-ornament {
+    color: #b09560;
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+.ab-partner h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(19px, 1.7vw, 25px);
+    font-weight: 500;
+    color: #173955;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.ab-partner-link {
+    color: #927541;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* Elegant hover effect */
+
+.ab-partner:hover,
+.ab-partner:focus-visible {
+    transform: translateY(-5px);
+    filter: drop-shadow(
+        0 5px 12px rgba(214,189,136,.25)
+    );
+    text-decoration: none;
+}
+
+.ab-partner:hover .ab-partner-link {
+    color: #173955;
+}
+
+.ab-partner:focus-visible {
+    outline: 2px solid #dfc99e;
+    outline-offset: 4px;
+}
+
+/* Closing statement */
+
+.ab-partners-closing {
+    font-family: Georgia, serif;
+    color: #dfc99e;
+    font-size: 18px;
+    font-style: italic;
+    margin: 40px auto 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+    .ab-partners-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ab-partner h3 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ab-partners {
+        padding: 60px 16px;
+    }
+
+    .ab-partners-grid {
+        gap: 14px;
+    }
+
+    .ab-partner {
+        min-height: 180px;
+        padding: 22px 15px;
+    }
+
+    .ab-partner h3 {
+        font-size: 18px;
+    }
+
+    .ab-partner-link {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 360px) {
+    .ab-partners-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab-partner {
+        transition: none;
+    }
+
+    .ab-partner:hover {
+        transform: none;
+    }
+}
