@@ -91,8 +91,10 @@
 /* UPCOMING COURSES IMAGE — TEMPORARY */
 
 .news-image-courses {
-  background-color: var(--cream);
-  /* background-image: url('../img/new/news-courses.jpg'); */
+    background-image: url("../img/news/edu.png");
+    background-size: cover;
+    background-position: center 35%;
+    background-repeat: no-repeat;
 }
 
 /* GLOBAL NETWORK — BRAZIL AND ITALY */
