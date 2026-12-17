@@ -210,3 +210,12 @@
     transparent 100%
   );
 }
+@media (min-width: 761px) {
+  .cr-main .cr-hero-photo {
+    width: 110%;
+    max-width: none;
+    align-self: start;
+    margin-top: 1rem;
+    margin-left: -3%;
+  }
+}
