@@ -219,3 +219,12 @@
     margin-left: -3%;
   }
 }
+.cr-main .cr-survey {
+  height: 1100px;
+}
+
+@media (max-width: 600px) {
+  .cr-main .cr-survey {
+    height: 1350px;
+  }
+}
