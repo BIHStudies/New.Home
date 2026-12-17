@@ -65,3 +65,8 @@
   .ra-main .ra-portrait { max-width: 220px; }
   .ra-main .ra-hero { padding-top: 8rem; padding-bottom: 5rem; }
 }
+@media (min-width: 781px) {
+  .ra-main .ra-hero {
+    padding-top: 13rem;
+  }
+}
