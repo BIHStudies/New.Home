@@ -83,7 +83,7 @@
 /* RESEARCH IMAGE — TEMPORARY */
 
 .news-image-research {
-    background-image: url("../img/news/DW.JPG");
+    background-image: url("../img-new/news/DW.JPG");
     background-size: cover;
     background-position: center 30%;
 }
@@ -91,7 +91,7 @@
 /* UPCOMING COURSES IMAGE — TEMPORARY */
 
 .news-image-courses {
-    background-image: url("../img/news/edu.png");
+    background-image: url("../img-new/news/edu.png");
     background-size: cover;
     background-position: center 35%;
     background-repeat: no-repeat;
@@ -100,7 +100,7 @@
 /* GLOBAL NETWORK — BRAZIL AND ITALY */
 
 .news-image-global {
-    background-image: url("../img/news/GlobalMap.png");
+    background-image: url("../img-new/news/GlobalMap.png");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;

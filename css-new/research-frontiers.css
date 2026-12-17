@@ -16,7 +16,7 @@
 .bihs-research .br-ornament:before,.bihs-research .br-ornament:after{content:'';width:34px;height:1px;background:#d7b778;}
 .bihs-research .br-card p{font:italic clamp(14px,1.5vw,19px)/1.25 Georgia,serif;margin:0;color:var(--br-navy);}
 .bihs-research .br-flourishing{display:grid;grid-template-columns:35% minmax(0,1fr);overflow:hidden;margin-top:24px;border:1px solid var(--br-line);border-radius:18px;background:linear-gradient(125deg,#fffaf0,#f8ead0);box-shadow:0 3px 10px #77552112;}
-.bihs-research .br-garden{min-height:240px;background:url('../img/research/flourishing.jpg') center/cover no-repeat;}
+.bihs-research .br-garden{min-height:240px;background:url('../img-new/research/flourishing.jpg') center/cover no-repeat;}
 .bihs-research .br-flourishing-body{padding:clamp(18px,2.5vw,34px) clamp(16px,2.4vw,30px);}
 .bihs-research .br-flourishing .br-kicker{color:var(--br-gold);justify-content:flex-start;}
 .bihs-research .br-flourishing .br-kicker:before{display:none;}

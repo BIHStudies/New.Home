@@ -138,7 +138,7 @@
     /* Library photo is at img/new/bihs-library.jpg relative to the HTML */
     .hero-visual { position: relative; min-height: 570px; align-self: stretch; pointer-events: none; }
     .library-image { position: absolute; top: -3%; left: -26%; right: -22%; height: 108%;
-      background-image: url('../img/new/bihs-library.jpg'); background-size: cover; background-position: center;
+      background-image: url('../img-new/new/bihs-library.jpg'); background-size: cover; background-position: center;
       opacity: .91;
       -webkit-mask-image: radial-gradient(ellipse 74% 74% at 73% 45%, #000 13%, rgba(0,0,0,.8) 46%, transparent 100%);
       mask-image: radial-gradient(ellipse 74% 74% at 73% 45%, #000 13%, rgba(0,0,0,.8) 46%, transparent 100%); }
@@ -563,7 +563,7 @@
       rgba(15,43,65,.15),
       rgba(15,43,65,.45)
     ),
-    url("../img/new/education-library.jpg")
+    url("../img-new/new/education-library.jpg")
     center / cover no-repeat;
 }
 
