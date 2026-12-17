@@ -1,252 +1,67 @@
-
-/* ==========================================
-   BIHS THANK-YOU PAGE
-   Founding Supporters – $1,000
-
-   Soft Blue, Ivory & Gold
-   Works alongside css/site.css
-   ========================================== */
-
-
-/* PAGE BACKGROUND */
-
-body.thankyou-page {
-  --ty-navy: #183a58;
-  --ty-blue: #315d7b;
-  --ty-gold: #c6a05d;
-  --ty-ivory: #fffdf8;
-  --ty-mist: #edf3f6;
-
-  background: linear-gradient(
-    155deg,
-    #edf3f6 0%,
-    #fffdf8 65%,
-    #f8f1e5 100%
-  );
-
-  color: #334c5f;
+/* BIHS editorial article layout — shared header/footer are unchanged. */
+.bihs-article-page .ra-main {
+  --ra-blue: #173955;
+  --ra-gold: #a38348;
+  --ra-ivory: #faf7ef;
+  --ra-ink: #334758;
+  margin: 0; padding: 0; background: white; color: var(--ra-ink);
 }
-
-
-/* MAIN CONTENT AREA */
-
-.thankyou-page .thankyou-main {
-  max-width: 960px;
-  margin: 45px auto 55px;
-  padding: 0 20px;
+.ra-main *, .ra-main *::before, .ra-main *::after { box-sizing: border-box; }
+.ra-main h1, .ra-main h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400; line-height: 1.14; color: var(--ra-blue);
+  margin: 0 0 .55em; letter-spacing: -.025em;
 }
-
-
-/* THANK-YOU CARD */
-
-.thankyou-page .thankyou-card {
-  background: var(--ty-ivory);
-
-  border: 1px solid #e9e0d0;
-  border-top: 4px solid var(--ty-gold);
-  border-radius: 8px;
-
-  padding: 45px 35px;
-  text-align: center;
-
-  box-shadow: 0 15px 45px rgba(24, 58, 88, 0.08);
+.ra-main .ra-hero {
+  background: radial-gradient(ellipse at 95% 15%, #dce8ef, transparent 65%),
+      linear-gradient(120deg, #faf7ef, #edf2f3);
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(8rem, 12vw, 10rem) clamp(1.5rem, 7vw, 6rem) 6rem;
 }
-
-
-/* SMALL HEADING ABOVE TITLE */
-
-.thankyou-page .thankyou-eyebrow {
-  color: var(--ty-blue);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
+.ra-main .ra-hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  border: 1px solid #bda16a80; border-radius: 50%;
+  width: 70%; height: 150%; right: -23%; top: -48%;
+  transform: rotate(-23deg);
+  box-shadow: 0 0 0 24px #bda16a13, 0 0 0 50px #bda16a0c;
 }
-
-
-/* MAIN THANK-YOU TITLE */
-
-.thankyou-page .thankyou-card h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 5vw, 58px);
-  font-weight: normal;
-  line-height: 1.15;
-
-  color: var(--ty-navy);
-  margin: 12px 0 18px;
+.ra-main .ra-hero::after {
+  content: ""; position: absolute; pointer-events: none;
+  height: 115px; width: 120%; left: -10%; bottom: -75px;
+  background: white; border-top: 1px solid #d4c5a3;
+  border-radius: 55% 68% 0 0 / 100% 100% 0 0; transform: rotate(-2deg);
 }
-
-
-/* SHORT INTRODUCTION */
-
-.thankyou-page .thankyou-intro {
-  max-width: 650px;
-  margin: 0 auto 30px;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
-  line-height: 1.65;
-
-  color: #506b80;
+.ra-main .ra-hero-inner { max-width: 1150px; margin: auto; }
+.ra-main .ra-back { font-size: .88rem; display: inline-block; color: var(--ra-blue); margin-bottom: 2.3rem; text-decoration: none; }
+.ra-main .ra-kicker { font-size: .84rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: #795b2c; margin: 0 0 1rem; line-height: 1.45; }
+.ra-main .ra-hero h1 { font-size: clamp(3rem, 7vw, 6.5rem); white-space: normal; }
+.ra-main .ra-hero h1 em { color: #795b2c; white-space: normal; }
+.ra-main .ra-deck { font-family: Georgia, serif; font-size: clamp(1.25rem, 2.2vw, 1.8rem); max-width: 38ch; line-height: 1.5; color: #526779; margin: 0 0 1.5rem; }
+.ra-main .ra-byline { font-weight: 600; color: var(--ra-blue); margin-bottom: .4rem; }
+.ra-main .ra-origin { font-size: .88rem; line-height: 1.6; }
+.ra-main a { text-decoration-color: #bda16a; text-underline-offset: .25em; color: var(--ra-blue); }
+.ra-main a:focus-visible { outline: 3px solid #bda16a; outline-offset: 4px; }
+.ra-main .ra-layout {
+  display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(235px, .8fr);
+  gap: clamp(2rem, 5vw, 5rem); max-width: 1240px; margin: auto;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem) 5.5rem; align-items: start;
 }
-
-
-/* FOUNDING 100 IMAGE */
-
-.thankyou-page .founder-figure {
-  max-width: 650px;
-  margin: 28px auto;
-}
-
-.thankyou-page .founder-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-
-  border-radius: 6px;
-
-  box-shadow:
-    0 10px 30px rgba(24, 58, 88, 0.12);
-}
-
-
-/* FOUNDING SUPPORTER RECOGNITION */
-
-.thankyou-page .recognition {
-  max-width: 650px;
-  margin: 28px auto 0;
-}
-
-.thankyou-page .recognition h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: normal;
-
-  color: var(--ty-navy);
-  margin-bottom: 12px;
-}
-
-.thankyou-page .recognition p {
-  font-size: 16px;
-  line-height: 1.7;
-  color: #445d70;
-}
-
-.thankyou-page .recognition strong {
-  color: var(--ty-navy);
-}
-
-
-/* CLOSING MESSAGE */
-
-.thankyou-page .closing {
-  margin: 25px auto 0;
-
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  font-style: italic;
-  line-height: 1.7;
-
-  color: #557184;
-}
-
-
-/* CONTACT INFORMATION */
-
-.thankyou-page .contact {
-  display: flex;
-  flex-wrap: wrap;
-
-  justify-content: center;
-  align-items: center;
-
-  gap: 8px 20px;
-
-  margin-top: 30px;
-  padding: 20px;
-
-  background: #e8f0f4;
-  border: 1px solid #d6e3e8;
-  border-radius: 5px;
-
-  font-size: 14px;
-  text-align: center;
-}
-
-.thankyou-page .contact span {
-  color: var(--ty-navy);
-  font-weight: 600;
-}
-
-.thankyou-page .contact a {
-  color: var(--ty-blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.thankyou-page .contact a:hover {
-  color: var(--ty-navy);
-}
-
-
-/* RETURN TO BIHS BUTTON */
-
-.thankyou-page .return-home {
-  display: inline-block;
-
-  margin-top: 25px;
-  padding: 11px 25px;
-
-  background: var(--ty-navy);
-  color: #ffffff;
-
-  border-radius: 5px;
-
-  font-size: 14px;
-  text-decoration: none;
-
-  transition: background 0.2s ease;
-}
-
-.thankyou-page .return-home:hover {
-  background: var(--ty-blue);
-  color: #ffffff;
-}
-
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 600px) {
-
-  .thankyou-page .thankyou-main {
-    margin: 22px auto 30px;
-    padding: 0 12px;
-  }
-
-  .thankyou-page .thankyou-card {
-    padding: 32px 18px;
-  }
-
-  .thankyou-page .thankyou-card h1 {
-    font-size: 38px;
-  }
-
-  .thankyou-page .thankyou-intro {
-    font-size: 17px;
-  }
-
-  .thankyou-page .founder-figure {
-    margin: 22px auto;
-  }
-
-  .thankyou-page .recognition p {
-    font-size: 15px;
-  }
-
-  .thankyou-page .contact {
-    flex-direction: column;
-    gap: 8px;
-  }
-
+.ra-main .ra-text { min-width: 0; }
+.ra-main .ra-text p { font-size: 1.08rem; line-height: 1.85; margin: 0 0 1.15rem; }
+.ra-main .ra-text h2 { font-size: clamp(1.7rem, 3vw, 2.65rem); margin-top: 2.3rem; }
+.ra-main .ra-text .ra-editorial { font: .88rem/1.65 Arial, sans-serif; color: #526779; border-left: 2px solid var(--ra-gold); padding-left: 1rem; margin-bottom: 2.5rem; }
+.ra-main .ra-author { border-left: 1px solid #d4c5a3; padding-left: clamp(1rem, 2.5vw, 2rem); }
+.ra-main .ra-author h2 { font-size: 1.8rem; }
+.ra-main .ra-author p { font-size: .93rem; line-height: 1.68; margin: 0 0 1rem; }
+.ra-main .ra-author .ra-kicker { font-size: .8rem; }
+.ra-main .ra-portrait { display: block; width: 100%; aspect-ratio: 1/1.1; object-fit: cover; object-position: center 30%; margin: 0 0 1.4rem; border-radius: 20% 3% 20% 3%; }
+.ra-main .ra-roles { font-weight: 600; color: var(--ra-blue); }
+.ra-main .ra-author-subhead { border-top: 1px solid #d4c5a3; padding-top: 1.3rem; }
+.ra-main .ra-link { display: block; width: fit-content; font-size: .92rem; font-weight: 600; margin-bottom: .9rem; line-height: 1.45; }
+.ra-main .ra-end { border-top: 1px solid #d4c5a3; padding-top: 1.65rem; margin-top: 2.5rem; }
+@media(max-width: 780px) {
+  .ra-main .ra-layout { grid-template-columns: 1fr; padding-top: 1.5rem; }
+  .ra-main .ra-author { border-top: 1px solid #d4c5a3; border-left: 0; padding: 2rem 0 0; }
+  .ra-main .ra-portrait { max-width: 220px; }
+  .ra-main .ra-hero { padding-top: 8rem; padding-bottom: 5rem; }
 }
